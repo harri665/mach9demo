@@ -1,7 +1,7 @@
 import { Link, Routes, Route } from 'react-router-dom'
 import './App.css'
-import Home from './pages/Home.jsx'
-import About from './pages/About.jsx'
+import Home from './pages/Home.tsx'
+import About from './pages/About.tsx'
 
 function App() {
   return (
