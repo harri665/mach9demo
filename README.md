@@ -1,31 +1,27 @@
 # Mach9 cross-section demo
 
-Live demo: https://mach9demo.harrison-martin.com
+A quick prototype of a cross-section tool: a plane cuts through a scene of
+meshes, and every cut is filled in as a solid face.
 
-## What it does
+**Live demo:** https://mach9demo.harrison-martin.com
 
-Drag the slider to move a cutter through a grid of my own models. Every part it touches gets cut, and the cut is filled in red.
+Built in a few hours with TypeScript and Three.js.
 
-Built with TypeScript, Three.js and React.
+## How it works
 
+All of the code is in `client/src/demo/`.
 
+1. **Octree** (`octree.ts`): finds only the parts the plane touches.
+2. **Cut** (`cut.ts`): finds where the plane crosses each triangle.
+3. **Fill** (`fill.ts`): joins those crossings into closed loops and fills them in, leaving holes open.
+4. **Cache** (`scene.ts`): identical parts cut in the same spot reuse one result. The stats box shows how much it saved.
 
-The code is in `client/src/demo/`.
+## Tests
 
-- scene.ts
-- octree.ts
-- cut.ts
-- fill.ts 
-- *.test.ts // Example tests for cut fill and octree 
+Cut, fill and octree each have tests. Run `npm test` from `client/`.
 
 ## Run it
 
-```bash
-npm install
-npm run install:all
-npm run dev
-```
-
-Run the tests from `client/` with `npm test`.
-
-
+    npm install
+    npm run install:all
+    npm run dev
