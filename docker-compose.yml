@@ -1,23 +1,4 @@
 services:
-  server:
-    build:
-      context: ./server
-      dockerfile: Dockerfile
-    container_name: mach9demo-server
-    pull_policy: build
-    environment:
-      - NODE_ENV=production
-      - PORT=3001
-    networks:
-      - mach9demo-network
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3001/api/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 40s
-
   client:
     build:
       context: ./client
@@ -26,12 +7,4 @@ services:
     pull_policy: build
     ports:
       - "3010:80"
-    depends_on:
-      - server
-    networks:
-      - mach9demo-network
     restart: unless-stopped
-
-networks:
-  mach9demo-network:
-    driver: bridge
